@@ -1,0 +1,32 @@
+{
+  "name": "qube-map",
+  "version": "1.0.0",
+  "description": "Local-first AST dependency graph extractor, architectural classifier, and agents.md generator",
+  "type": "module",
+  "bin": {
+    "qube-map": "./bin/qube-map.ts"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "scan": "tsx bin/qube-map.ts"
+  },
+  "dependencies": {
+    "@dagrejs/dagre": "^1.1.4",
+    "@xyflow/react": "^12.4.2",
+    "lucide-react": "^0.475.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "typescript": "^5.7.3",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.1",
+    "@types/react": "^19.0.8",
+    "@types/react-dom": "^19.0.3",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tsx": "^4.19.3",
+    "vite": "^6.1.0"
+  }
+}

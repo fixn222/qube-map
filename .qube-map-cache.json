@@ -1,0 +1,3110 @@
+{
+  "version": "1.1.0",
+  "entries": {
+    "bin/qube-map.ts": {
+      "sha256": "2ba996cd2ec746524c804e97417f062ee72fae8f490ef74eb0cd0e70d5d8182b",
+      "parsed": {
+        "relativePath": "bin/qube-map.ts",
+        "absolutePath": "/home/fixn/.gemini/antigravity/scratch/qube-map/bin/qube-map.ts",
+        "sha256": "2ba996cd2ec746524c804e97417f062ee72fae8f490ef74eb0cd0e70d5d8182b",
+        "sizeBytes": 3278,
+        "linesOfCode": 101,
+        "symbols": [
+          {
+            "name": "printHelp",
+            "kind": "function",
+            "exported": false,
+            "signature": "(): void",
+            "line": 7
+          },
+          {
+            "name": "main",
+            "kind": "function",
+            "exported": false,
+            "signature": "(): Promise<void>",
+            "line": 24
+          }
+        ],
+        "rawImports": [
+          {
+            "specifier": "node:path",
+            "importedNames": [
+              "path"
+            ],
+            "isTypeOnly": false,
+            "isDynamic": false,
+            "line": 2
+          },
+          {
+            "specifier": "node:fs/promises",
+            "importedNames": [
+              "fs"
+            ],
+            "isTypeOnly": false,
+            "isDynamic": false,
+            "line": 3
+          },
+          {
+            "specifier": "../src/core/scanner.js",
+            "importedNames": [
+              "runScan"
+            ],
+            "isTypeOnly": false,
+            "isDynamic": false,
+            "line": 4
+          },
+          {
+            "specifier": "../src/core/ollamaClient.js",
+            "importedNames": [
+              "DEFAULT_OLLAMA_MODEL",
+              "DEFAULT_OLLAMA_URL"
+            ],
+            "isTypeOnly": false,
+            "isDynamic": false,
+            "line": 5
+          }
+        ],
+        "reExports": [],
+        "apiEndpoints": [],
+        "fetchCalls": [],
+        "functionCalls": [
+          {
+            "caller": "main",
+            "callee": "printHelp",
+            "line": 27
+          },
+          {
+            "caller": "main",
+            "callee": "exit",
+            "line": 28
+          },
+          {
+            "caller": "main",
+            "callee": "stat",
+            "line": 63
+          },
+          {
+            "caller": "main",
+            "callee": "isDirectory",
+            "line": 64
+          },
+          {
+            "caller": "main",
+            "callee": "now",
+            "line": 73
+          },
+          {
+            "caller": "main",
+            "callee": "runScan",
+            "line": 74
+          }
+        ],
+        "security": {
+          "status": "public",
+          "authSignals": [],
+          "validationSignals": [],
+          "findings": []
+        }
+      },
+      "classification": {
+        "role": "entrypoint",
+        "summary": "Application entrypoint (qube-map.ts) initializing execution.",
+        "tags": [
+          "entrypoint"
+        ],
+        "classifiedBy": "heuristic"
+      },
+      "updatedAt": "2026-12-03T12:50:33.917Z"
+    },
+    "src/core/agentsMdWriter.ts": {
+      "sha256": "93aea281353feabad1b541120dd7b5656125d13617361b4af25cb1af96464de3",
+      "parsed": {
+        "relativePath": "src/core/agentsMdWriter.ts",
+        "absolutePath": "/home/fixn/.gemini/antigravity/scratch/qube-map/src/core/agentsMdWriter.ts",
+        "sha256": "93aea281353feabad1b541120dd7b5656125d13617361b4af25cb1af96464de3",
+        "sizeBytes": 4482,
+        "linesOfCode": 138,
+        "symbols": [
+          {
+            "name": "TOKEN_BUDGET",
+            "kind": "const",
+            "exported": true,
+            "line": 5
+          },
+          {
+            "name": "estimateTokens",
+            "kind": "function",
+            "exported": true,
+            "signature": "(text: string): number",
+            "line": 10
+          },
+          {
+            "name": "formatSymbolList",
+            "kind": "function",
+            "exported": false,
+            "signature": "(node: FileNode, maxSymbols): string",
+            "line": 14
+          },
+          {
+            "name": "compileAgentsMd",
+            "kind": "function",
+            "exported": true,
+            "signature": "(graph: RepoGraph): string",
+            "line": 24
+          },
+          {
+            "name": "writeOutputs",
+            "kind": "function",
+            "exported": true,
+            "signature": "(outDir: string, graph: RepoGraph): Promise<{ agentsMdPath: string; repoMapP",
+            "line": 118
+          }
+        ],
+        "rawImports": [
+          {
+            "specifier": "node:fs/promises",
+            "importedNames": [
+              "fs"
+            ],
+            "isTypeOnly": false,
+            "isDynamic": false,
+            "line": 1
+          },
+          {
+            "specifier": "node:path",
+            "importedNames": [
+              "path"
+            ],
+            "isTypeOnly": false,
+            "isDynamic": false,
+            "line": 2
+          },
+          {
+            "specifier": "./types.js",
+            "importedNames": [
+              "FileNode",
+              "RepoGraph"
+            ],
+            "isTypeOnly": true,
+            "isDynamic": false,
+            "line": 3
+          }
+        ],
+        "reExports": [],
+        "apiEndpoints": [],
+        "fetchCalls": [],
+        "functionCalls": [
+          {
+            "caller": "compileAgentsMd",
+            "callee": "toLocaleString",
+            "line": 40
+          },
+          {
+            "caller": "compileAgentsMd",
+            "callee": "estimateTokens",
+            "line": 88
+          },
+          {
+            "caller": "compileAgentsMd",
+            "callee": "formatSymbolList",
+            "line": 93
+          },
+          {
+            "caller": "writeOutputs",
+            "callee": "mkdir",
+            "line": 122
+          },
+          {
+            "caller": "writeOutputs",
+            "callee": "compileAgentsMd",
+            "line": 124
+          },
+          {
+            "caller": "writeOutputs",
+            "callee": "estimateTokens",
+            "line": 125
+          },
+          {
+            "caller": "writeOutputs",
+            "callee": "writeFile",
+            "line": 132
+          }
+        ],
+        "security": {
+          "status": "public",
+          "authSignals": [],
+          "validationSignals": [],
+          "findings": []
+        }
+      },
+      "classification": {
+        "role": "core",
+        "summary": "Core module exporting TOKEN_BUDGET, estimateTokens, compileAgentsMd.",
+        "tags": [
+          "core"
+        ],
+        "classifiedBy": "heuristic"
+      },
+      "updatedAt": "2026-12-03T12:50:33.920Z"
+    },
+    "src/core/astParser.ts": {
+      "sha256": "a3d101e700d6d9e66cb33fc4c28f61efe02f8f0914d49a3eacb32ed5b9928a2c",
+      "parsed": {
+        "relativePath": "src/core/astParser.ts",
+        "absolutePath": "/home/fixn/.gemini/antigravity/scratch/qube-map/src/core/astParser.ts",
+        "sha256": "a3d101e700d6d9e66cb33fc4c28f61efe02f8f0914d49a3eacb32ed5b9928a2c",
+        "sizeBytes": 17265,
+        "linesOfCode": 494,
+        "symbols": [
+          {
+            "name": "getScriptKind",
+            "kind": "function",
+            "exported": false,
+            "signature": "(filePath: string): ts.ScriptKind",
+            "line": 28
+          },
+          {
+            "name": "hasExportModifier",
+            "kind": "function",
+            "exported": false,
+            "signature": "(node: ts.Node): boolean",
+            "line": 38
+          },
+          {
+            "name": "getLineNumber",
+            "kind": "function",
+            "exported": false,
+            "signature": "(sourceFile: ts.SourceFile, pos: number): number",
+            "line": 44
+          },
+          {
+            "name": "formatParams",
+            "kind": "function",
+            "exported": false,
+            "signature": "(params: ts.NodeArray<ts.ParameterDeclara, sourceFile: ts.SourceFile): string",
+            "line": 48
+          },
+          {
+            "name": "isLikelyComponent",
+            "kind": "function",
+            "exported": false,
+            "signature": "(name: string, filePath: string): boolean",
+            "line": 59
+          },
+          {
+            "name": "extractUrlFromExpression",
+            "kind": "function",
+            "exported": false,
+            "signature": "(expr: ts.Expression): string | null",
+            "line": 63
+          },
+          {
+            "name": "extractFetchMethod",
+            "kind": "function",
+            "exported": false,
+            "signature": "(optionsArg: ts.Expression | undefined, sourceFile: ts.SourceFile): string",
+            "line": 75
+          },
+          {
+            "name": "detectMethodInMiddlewareBody",
+            "kind": "function",
+            "exported": false,
+            "signature": "(bodyText: string): string",
+            "line": 89
+          },
+          {
+            "name": "analyzeSecurity",
+            "kind": "function",
+            "exported": false,
+            "signature": "(content: string, endpoints: ApiEndpointInfo[], sourceFile: ts.SourceFile): SecurityProfile",
+            "line": 96
+          },
+          {
+            "name": "parseFileAst",
+            "kind": "function",
+            "exported": true,
+            "signature": "(file: WalkedFile): ParsedFile",
+            "line": 195
+          }
+        ],
+        "rawImports": [
+          {
+            "specifier": "typescript",
+            "importedNames": [
+              "ts"
+            ],
+            "isTypeOnly": false,
+            "isDynamic": false,
+            "line": 1
+          },
+          {
+            "specifier": "./types.js",
+            "importedNames": [
+              "ApiEndpointInfo",
+              "FetchCallInfo",
+              "FunctionCallRef",
+              "ParsedFile",
+              "RawImport",
+              "SecurityFinding",
+              "SecurityProfile",
+              "SymbolInfo",
+              "SymbolKind"
+            ],
+            "isTypeOnly": true,
+            "isDynamic": false,
+            "line": 2
+          },
+          {
+            "specifier": "./walker.js",
+            "importedNames": [
+              "WalkedFile"
+            ],
+            "isTypeOnly": true,
+            "isDynamic": false,
+            "line": 13
+          }
+        ],
+        "reExports": [],
+        "apiEndpoints": [],
+        "fetchCalls": [],
+        "functionCalls": [
+          {
+            "caller": "hasExportModifier",
+            "callee": "canHaveModifiers",
+            "line": 39
+          },
+          {
+            "caller": "hasExportModifier",
+            "callee": "getModifiers",
+            "line": 40
+          },
+          {
+            "caller": "hasExportModifier",
+            "callee": "Boolean",
+            "line": 41
+          },
+          {
+            "caller": "getLineNumber",
+            "callee": "getLineAndCharacterOfPosition",
+            "line": 45
+          },
+          {
+            "caller": "formatParams",
+            "callee": "getText",
+            "line": 50
+          },
+          {
+            "caller": "isLikelyComponent",
+            "callee": "test",
+            "line": 60
+          },
+          {
+            "caller": "extractUrlFromExpression",
+            "callee": "isStringLiteral",
+            "line": 64
+          },
+          {
+            "caller": "extractUrlFromExpression",
+            "callee": "isNoSubstitutionTemplateLiteral",
+            "line": 64
+          },
+          {
+            "caller": "extractUrlFromExpression",
+            "callee": "isTemplateExpression",
+            "line": 67
+          },
+          {
+            "caller": "extractFetchMethod",
+            "callee": "isObjectLiteralExpression",
+            "line": 76
+          },
+          {
+            "caller": "extractFetchMethod",
+            "callee": "isPropertyAssignment",
+            "line": 79
+          },
+          {
+            "caller": "extractFetchMethod",
+            "callee": "getText",
+            "line": 80
+          },
+          {
+            "caller": "extractFetchMethod",
+            "callee": "isStringLiteral",
+            "line": 81
+          },
+          {
+            "caller": "detectMethodInMiddlewareBody",
+            "callee": "match",
+            "line": 90
+          },
+          {
+            "caller": "detectMethodInMiddlewareBody",
+            "callee": "test",
+            "line": 92
+          },
+          {
+            "caller": "analyzeSecurity",
+            "callee": "test",
+            "line": 114
+          },
+          {
+            "caller": "parseFileAst",
+            "callee": "createSourceFile",
+            "line": 196
+          },
+          {
+            "caller": "parseFileAst",
+            "callee": "getScriptKind",
+            "line": 201
+          },
+          {
+            "caller": "parseFileAst",
+            "callee": "test",
+            "line": 212
+          },
+          {
+            "caller": "visit",
+            "callee": "isImportDeclaration",
+            "line": 215
+          },
+          {
+            "caller": "visit",
+            "callee": "isStringLiteral",
+            "line": 216
+          },
+          {
+            "caller": "visit",
+            "callee": "Boolean",
+            "line": 219
+          },
+          {
+            "caller": "visit",
+            "callee": "isNamespaceImport",
+            "line": 227
+          },
+          {
+            "caller": "visit",
+            "callee": "isNamedImports",
+            "line": 229
+          },
+          {
+            "caller": "visit",
+            "callee": "getLineNumber",
+            "line": 243
+          },
+          {
+            "caller": "visit",
+            "callee": "getStart",
+            "line": 243
+          },
+          {
+            "caller": "visit",
+            "callee": "isExportDeclaration",
+            "line": 249
+          },
+          {
+            "caller": "visit",
+            "callee": "isNamedExports",
+            "line": 253
+          },
+          {
+            "caller": "visit",
+            "callee": "isFunctionDeclaration",
+            "line": 272
+          },
+          {
+            "caller": "visit",
+            "callee": "hasExportModifier",
+            "line": 275
+          },
+          {
+            "caller": "visit",
+            "callee": "getText",
+            "line": 276
+          },
+          {
+            "caller": "visit",
+            "callee": "isLikelyComponent",
+            "line": 277
+          },
+          {
+            "caller": "visit",
+            "callee": "formatParams",
+            "line": 283
+          },
+          {
+            "caller": "visit",
+            "callee": "test",
+            "line": 294
+          },
+          {
+            "caller": "visit",
+            "callee": "isClassDeclaration",
+            "line": 298
+          },
+          {
+            "caller": "visit",
+            "callee": "isInterfaceDeclaration",
+            "line": 306
+          },
+          {
+            "caller": "visit",
+            "callee": "isTypeAliasDeclaration",
+            "line": 313
+          },
+          {
+            "caller": "visit",
+            "callee": "isEnumDeclaration",
+            "line": 320
+          },
+          {
+            "caller": "visit",
+            "callee": "isVariableDeclaration",
+            "line": 327
+          },
+          {
+            "caller": "visit",
+            "callee": "isIdentifier",
+            "line": 327
+          },
+          {
+            "caller": "visit",
+            "callee": "isArrowFunction",
+            "line": 331
+          },
+          {
+            "caller": "visit",
+            "callee": "isFunctionExpression",
+            "line": 331
+          },
+          {
+            "caller": "visit",
+            "callee": "isVariableStatement",
+            "line": 337
+          },
+          {
+            "caller": "visit",
+            "callee": "isCallExpression",
+            "line": 366
+          },
+          {
+            "caller": "visit",
+            "callee": "extractUrlFromExpression",
+            "line": 387
+          },
+          {
+            "caller": "visit",
+            "callee": "extractFetchMethod",
+            "line": 390
+          },
+          {
+            "caller": "visit",
+            "callee": "isPropertyAccessExpression",
+            "line": 400
+          },
+          {
+            "caller": "visit",
+            "callee": "detectMethodInMiddlewareBody",
+            "line": 432
+          },
+          {
+            "caller": "visit",
+            "callee": "forEachChild",
+            "line": 471
+          },
+          {
+            "caller": "visit",
+            "callee": "visit",
+            "line": 471
+          },
+          {
+            "caller": "parseFileAst",
+            "callee": "visit",
+            "line": 474
+          },
+          {
+            "caller": "parseFileAst",
+            "callee": "analyzeSecurity",
+            "line": 477
+          }
+        ],
+        "security": {
+          "status": "protected",
+          "authSignals": [
+            "JWT Verification",
+            "Auth Middleware",
+            "Session Context",
+            "Bearer / Auth Header",
+            "Cookie Auth"
+          ],
+          "validationSignals": [
+            "Zod Schema",
+            "HTTP Security Middleware"
+          ],
+          "findings": [
+            {
+              "severity": "warn",
+              "code": "dom-xss-sink",
+              "message": "Direct HTML injection sink (`dangerouslySetInnerHTML` / `innerHTML`).",
+              "line": 139
+            },
+            {
+              "severity": "warn",
+              "code": "dom-xss-sink",
+              "message": "Direct HTML injection sink (`dangerouslySetInnerHTML` / `innerHTML`).",
+              "line": 143
+            }
+          ]
+        }
+      },
+      "classification": {
+        "role": "core",
+        "summary": "Core module exporting parseFileAst.",
+        "tags": [
+          "core"
+        ],
+        "classifiedBy": "heuristic"
+      },
+      "updatedAt": "2026-12-03T12:50:33.928Z"
+    },
+    "src/core/graphBuilder.ts": {
+      "sha256": "33e63b7a79531ec232b18d1e15a3c4d2f35cbd425b354698d1675d5d35fbf524",
+      "parsed": {
+        "relativePath": "src/core/graphBuilder.ts",
+        "absolutePath": "/home/fixn/.gemini/antigravity/scratch/qube-map/src/core/graphBuilder.ts",
+        "sha256": "33e63b7a79531ec232b18d1e15a3c4d2f35cbd425b354698d1675d5d35fbf524",
+        "sizeBytes": 6215,
+        "linesOfCode": 178,
+        "symbols": [
+          {
+            "name": "resolveRelativeImport",
+            "kind": "function",
+            "exported": true,
+            "signature": "(fromRelativePath: string, specifier: string, knownFiles: Set<string>): string | null",
+            "line": 6
+          },
+          {
+            "name": "GraphBuildResult",
+            "kind": "interface",
+            "exported": true,
+            "line": 46
+          },
+          {
+            "name": "buildDependencyGraph",
+            "kind": "function",
+            "exported": true,
+            "signature": "(parsedFiles: ParsedFile[], classifications: Map<string, FileClassif): GraphBuildResult",
+            "line": 52
+          }
+        ],
+        "rawImports": [
+          {
+            "specifier": "node:path",
+            "importedNames": [
+              "path"
+            ],
+            "isTypeOnly": false,
+            "isDynamic": false,
+            "line": 1
+          },
+          {
+            "specifier": "./types.js",
+            "importedNames": [
+              "ApiConnection",
+              "FileClassification",
+              "FileNode",
+              "GraphEdge",
+              "ParsedFile"
+            ],
+            "isTypeOnly": true,
+            "isDynamic": false,
+            "line": 2
+          }
+        ],
+        "reExports": [],
+        "apiEndpoints": [],
+        "fetchCalls": [],
+        "functionCalls": [
+          {
+            "caller": "resolveRelativeImport",
+            "callee": "dirname",
+            "line": 15
+          },
+          {
+            "caller": "resolveRelativeImport",
+            "callee": "normalize",
+            "line": 16
+          },
+          {
+            "caller": "resolveRelativeImport",
+            "callee": "extname",
+            "line": 22
+          },
+          {
+            "caller": "buildDependencyGraph",
+            "callee": "resolveRelativeImport",
+            "line": 68
+          },
+          {
+            "caller": "buildDependencyGraph",
+            "callee": "localeCompare",
+            "line": 92
+          },
+          {
+            "caller": "buildDependencyGraph",
+            "callee": "Number",
+            "line": 102
+          },
+          {
+            "caller": "buildDependencyGraph",
+            "callee": "toFixed",
+            "line": 102
+          },
+          {
+            "caller": "buildDependencyGraph",
+            "callee": "match",
+            "line": 112
+          }
+        ],
+        "security": {
+          "status": "public",
+          "authSignals": [],
+          "validationSignals": [],
+          "findings": []
+        }
+      },
+      "classification": {
+        "role": "core",
+        "summary": "Core module exporting resolveRelativeImport, GraphBuildResult, buildDependencyGraph.",
+        "tags": [
+          "core"
+        ],
+        "classifiedBy": "heuristic"
+      },
+      "updatedAt": "2026-12-03T12:50:33.932Z"
+    },
+    "src/core/heuristics.ts": {
+      "sha256": "f34b86332bb2aa981905b1bd67416979e5f5470e6d381862b0e3a336110a6476",
+      "parsed": {
+        "relativePath": "src/core/heuristics.ts",
+        "absolutePath": "/home/fixn/.gemini/antigravity/scratch/qube-map/src/core/heuristics.ts",
+        "sha256": "f34b86332bb2aa981905b1bd67416979e5f5470e6d381862b0e3a336110a6476",
+        "sizeBytes": 5514,
+        "linesOfCode": 174,
+        "symbols": [
+          {
+            "name": "classifyByHeuristics",
+            "kind": "function",
+            "exported": true,
+            "signature": "(file: ParsedFile): FileClassification | null",
+            "line": 8
+          },
+          {
+            "name": "fallbackClassify",
+            "kind": "function",
+            "exported": true,
+            "signature": "(file: ParsedFile): FileClassification",
+            "line": 112
+          }
+        ],
+        "rawImports": [
+          {
+            "specifier": "node:path",
+            "importedNames": [
+              "path"
+            ],
+            "isTypeOnly": false,
+            "isDynamic": false,
+            "line": 1
+          },
+          {
+            "specifier": "./types.js",
+            "importedNames": [
+              "FileClassification",
+              "ParsedFile"
+            ],
+            "isTypeOnly": true,
+            "isDynamic": false,
+            "line": 2
+          }
+        ],
+        "reExports": [],
+        "apiEndpoints": [],
+        "fetchCalls": [],
+        "functionCalls": [
+          {
+            "caller": "classifyByHeuristics",
+            "callee": "basename",
+            "line": 10
+          },
+          {
+            "caller": "classifyByHeuristics",
+            "callee": "test",
+            "line": 17
+          },
+          {
+            "caller": "fallbackClassify",
+            "callee": "classifyByHeuristics",
+            "line": 113
+          },
+          {
+            "caller": "fallbackClassify",
+            "callee": "basename",
+            "line": 132
+          }
+        ],
+        "security": {
+          "status": "public",
+          "authSignals": [],
+          "validationSignals": [],
+          "findings": []
+        }
+      },
+      "classification": {
+        "role": "core",
+        "summary": "Core module exporting classifyByHeuristics, fallbackClassify.",
+        "tags": [
+          "core"
+        ],
+        "classifiedBy": "heuristic"
+      },
+      "updatedAt": "2026-12-03T12:50:33.934Z"
+    },
+    "src/core/ollamaClient.ts": {
+      "sha256": "9fb220c133f59b3d5783e063d990a6e6f79d2781512883b8a138b2e2a780c3a2",
+      "parsed": {
+        "relativePath": "src/core/ollamaClient.ts",
+        "absolutePath": "/home/fixn/.gemini/antigravity/scratch/qube-map/src/core/ollamaClient.ts",
+        "sha256": "9fb220c133f59b3d5783e063d990a6e6f79d2781512883b8a138b2e2a780c3a2",
+        "sizeBytes": 4333,
+        "linesOfCode": 163,
+        "symbols": [
+          {
+            "name": "DEFAULT_OLLAMA_URL",
+            "kind": "const",
+            "exported": true,
+            "line": 5
+          },
+          {
+            "name": "DEFAULT_OLLAMA_MODEL",
+            "kind": "const",
+            "exported": true,
+            "line": 6
+          },
+          {
+            "name": "isOllamaReachable",
+            "kind": "function",
+            "exported": true,
+            "signature": "(ollamaUrl, model): Promise<{ reachable: boolean; hasModel: ",
+            "line": 54
+          },
+          {
+            "name": "buildCompactPrompt",
+            "kind": "function",
+            "exported": false,
+            "signature": "(file: ParsedFile): string",
+            "line": 75
+          },
+          {
+            "name": "classifyWithOllama",
+            "kind": "function",
+            "exported": true,
+            "signature": "(file: ParsedFile, options: { ollamaUrl?: string; model?: s): Promise<FileClassification>",
+            "line": 95
+          }
+        ],
+        "rawImports": [
+          {
+            "specifier": "zod",
+            "importedNames": [
+              "z"
+            ],
+            "isTypeOnly": false,
+            "isDynamic": false,
+            "line": 1
+          },
+          {
+            "specifier": "./types.js",
+            "importedNames": [
+              "FileClassification",
+              "ParsedFile"
+            ],
+            "isTypeOnly": true,
+            "isDynamic": false,
+            "line": 2
+          },
+          {
+            "specifier": "./heuristics.js",
+            "importedNames": [
+              "fallbackClassify"
+            ],
+            "isTypeOnly": false,
+            "isDynamic": false,
+            "line": 3
+          }
+        ],
+        "reExports": [],
+        "apiEndpoints": [],
+        "fetchCalls": [],
+        "functionCalls": [
+          {
+            "caller": "classifyWithOllama",
+            "callee": "buildCompactPrompt",
+            "line": 129
+          },
+          {
+            "caller": "classifyWithOllama",
+            "callee": "fallbackClassify",
+            "line": 136
+          },
+          {
+            "caller": "classifyWithOllama",
+            "callee": "safeParse",
+            "line": 146
+          }
+        ],
+        "security": {
+          "status": "validated",
+          "authSignals": [],
+          "validationSignals": [
+            "Zod Schema"
+          ],
+          "findings": []
+        }
+      },
+      "classification": {
+        "role": "api",
+        "summary": "API / client integration module (ollamaClient.ts).",
+        "tags": [
+          "api"
+        ],
+        "classifiedBy": "heuristic"
+      },
+      "updatedAt": "2026-12-03T12:50:33.936Z"
+    },
+    "src/core/scanner.ts": {
+      "sha256": "2769ad71bfc3a31317f0b539be6fe66c74c663564522dceab50ea16001c8bc54",
+      "parsed": {
+        "relativePath": "src/core/scanner.ts",
+        "absolutePath": "/home/fixn/.gemini/antigravity/scratch/qube-map/src/core/scanner.ts",
+        "sha256": "2769ad71bfc3a31317f0b539be6fe66c74c663564522dceab50ea16001c8bc54",
+        "sizeBytes": 4490,
+        "linesOfCode": 141,
+        "symbols": [
+          {
+            "name": "ScanResult",
+            "kind": "interface",
+            "exported": true,
+            "line": 15
+          },
+          {
+            "name": "runScan",
+            "kind": "function",
+            "exported": true,
+            "signature": "(options: ScanOptions): Promise<ScanResult>",
+            "line": 23
+          }
+        ],
+        "rawImports": [
+          {
+            "specifier": "node:path",
+            "importedNames": [
+              "path"
+            ],
+            "isTypeOnly": false,
+            "isDynamic": false,
+            "line": 1
+          },
+          {
+            "specifier": "./types.js",
+            "importedNames": [
+              "CacheEntry",
+              "FileClassification",
+              "ParsedFile",
+              "RepoGraph",
+              "ScanOptions"
+            ],
+            "isTypeOnly": true,
+            "isDynamic": false,
+            "line": 2
+          },
+          {
+            "specifier": "./walker.js",
+            "importedNames": [
+              "loadCache",
+              "saveCache",
+              "walkRepository"
+            ],
+            "isTypeOnly": false,
+            "isDynamic": false,
+            "line": 3
+          },
+          {
+            "specifier": "./astParser.js",
+            "importedNames": [
+              "parseFileAst"
+            ],
+            "isTypeOnly": false,
+            "isDynamic": false,
+            "line": 4
+          },
+          {
+            "specifier": "./heuristics.js",
+            "importedNames": [
+              "classifyByHeuristics",
+              "fallbackClassify"
+            ],
+            "isTypeOnly": false,
+            "isDynamic": false,
+            "line": 5
+          },
+          {
+            "specifier": "./ollamaClient.js",
+            "importedNames": [
+              "classifyWithOllama",
+              "DEFAULT_OLLAMA_MODEL",
+              "DEFAULT_OLLAMA_URL",
+              "isOllamaReachable"
+            ],
+            "isTypeOnly": false,
+            "isDynamic": false,
+            "line": 6
+          },
+          {
+            "specifier": "./graphBuilder.js",
+            "importedNames": [
+              "buildDependencyGraph"
+            ],
+            "isTypeOnly": false,
+            "isDynamic": false,
+            "line": 12
+          },
+          {
+            "specifier": "./agentsMdWriter.js",
+            "importedNames": [
+              "writeOutputs"
+            ],
+            "isTypeOnly": false,
+            "isDynamic": false,
+            "line": 13
+          }
+        ],
+        "reExports": [],
+        "apiEndpoints": [],
+        "fetchCalls": [],
+        "functionCalls": [
+          {
+            "caller": "runScan",
+            "callee": "walkRepository",
+            "line": 33
+          },
+          {
+            "caller": "runScan",
+            "callee": "loadCache",
+            "line": 36
+          },
+          {
+            "caller": "runScan",
+            "callee": "isOllamaReachable",
+            "line": 41
+          },
+          {
+            "caller": "runScan",
+            "callee": "parseFileAst",
+            "line": 74
+          },
+          {
+            "caller": "runScan",
+            "callee": "classifyByHeuristics",
+            "line": 77
+          },
+          {
+            "caller": "runScan",
+            "callee": "classifyWithOllama",
+            "line": 82
+          },
+          {
+            "caller": "runScan",
+            "callee": "fallbackClassify",
+            "line": 89
+          },
+          {
+            "caller": "runScan",
+            "callee": "toISOString",
+            "line": 98
+          },
+          {
+            "caller": "runScan",
+            "callee": "buildDependencyGraph",
+            "line": 102
+          },
+          {
+            "caller": "runScan",
+            "callee": "basename",
+            "line": 109
+          },
+          {
+            "caller": "runScan",
+            "callee": "saveCache",
+            "line": 128
+          },
+          {
+            "caller": "runScan",
+            "callee": "writeOutputs",
+            "line": 129
+          }
+        ],
+        "security": {
+          "status": "public",
+          "authSignals": [],
+          "validationSignals": [],
+          "findings": []
+        }
+      },
+      "classification": {
+        "role": "core",
+        "summary": "Core module exporting ScanResult, runScan.",
+        "tags": [
+          "core"
+        ],
+        "classifiedBy": "heuristic"
+      },
+      "updatedAt": "2026-12-03T12:50:33.937Z"
+    },
+    "src/core/types.ts": {
+      "sha256": "1a1833a2c4d0a870d00370582bb47a21d7f969fcc3fddacf507f3bf448c48a49",
+      "parsed": {
+        "relativePath": "src/core/types.ts",
+        "absolutePath": "/home/fixn/.gemini/antigravity/scratch/qube-map/src/core/types.ts",
+        "sha256": "1a1833a2c4d0a870d00370582bb47a21d7f969fcc3fddacf507f3bf448c48a49",
+        "sizeBytes": 3221,
+        "linesOfCode": 172,
+        "symbols": [
+          {
+            "name": "ArchitecturalRole",
+            "kind": "type",
+            "exported": true,
+            "line": 1
+          },
+          {
+            "name": "SymbolKind",
+            "kind": "type",
+            "exported": true,
+            "line": 16
+          },
+          {
+            "name": "SymbolInfo",
+            "kind": "interface",
+            "exported": true,
+            "line": 25
+          },
+          {
+            "name": "RawImport",
+            "kind": "interface",
+            "exported": true,
+            "line": 33
+          },
+          {
+            "name": "ApiEndpointInfo",
+            "kind": "interface",
+            "exported": true,
+            "line": 41
+          },
+          {
+            "name": "FetchCallInfo",
+            "kind": "interface",
+            "exported": true,
+            "line": 50
+          },
+          {
+            "name": "FunctionCallRef",
+            "kind": "interface",
+            "exported": true,
+            "line": 57
+          },
+          {
+            "name": "SecurityFinding",
+            "kind": "interface",
+            "exported": true,
+            "line": 63
+          },
+          {
+            "name": "SecurityProfile",
+            "kind": "interface",
+            "exported": true,
+            "line": 70
+          },
+          {
+            "name": "ApiConnection",
+            "kind": "interface",
+            "exported": true,
+            "line": 77
+          },
+          {
+            "name": "ParsedFile",
+            "kind": "interface",
+            "exported": true,
+            "line": 88
+          },
+          {
+            "name": "FileClassification",
+            "kind": "interface",
+            "exported": true,
+            "line": 103
+          },
+          {
+            "name": "FileNode",
+            "kind": "interface",
+            "exported": true,
+            "line": 110
+          },
+          {
+            "name": "GraphEdge",
+            "kind": "interface",
+            "exported": true,
+            "line": 120
+          },
+          {
+            "name": "RepoGraphStats",
+            "kind": "interface",
+            "exported": true,
+            "line": 128
+          },
+          {
+            "name": "RepoGraph",
+            "kind": "interface",
+            "exported": true,
+            "line": 139
+          },
+          {
+            "name": "CacheEntry",
+            "kind": "interface",
+            "exported": true,
+            "line": 151
+          },
+          {
+            "name": "CacheManifest",
+            "kind": "interface",
+            "exported": true,
+            "line": 158
+          },
+          {
+            "name": "ScanOptions",
+            "kind": "interface",
+            "exported": true,
+            "line": 163
+          }
+        ],
+        "rawImports": [],
+        "reExports": [],
+        "apiEndpoints": [],
+        "fetchCalls": [],
+        "functionCalls": [],
+        "security": {
+          "status": "public",
+          "authSignals": [],
+          "validationSignals": [],
+          "findings": []
+        }
+      },
+      "classification": {
+        "role": "types",
+        "summary": "Type definitions and schemas (ArchitecturalRole, SymbolKind, SymbolInfo, RawImport).",
+        "tags": [
+          "types",
+          "schema"
+        ],
+        "classifiedBy": "heuristic"
+      },
+      "updatedAt": "2026-12-03T12:50:33.939Z"
+    },
+    "src/core/walker.ts": {
+      "sha256": "5fe9c842e1bd6d9310efd23e49e0a2eb6206973a520b75fb869e531cc95d3440",
+      "parsed": {
+        "relativePath": "src/core/walker.ts",
+        "absolutePath": "/home/fixn/.gemini/antigravity/scratch/qube-map/src/core/walker.ts",
+        "sha256": "5fe9c842e1bd6d9310efd23e49e0a2eb6206973a520b75fb869e531cc95d3440",
+        "sizeBytes": 4418,
+        "linesOfCode": 154,
+        "symbols": [
+          {
+            "name": "CACHE_VERSION",
+            "kind": "const",
+            "exported": true,
+            "line": 6
+          },
+          {
+            "name": "CACHE_FILENAME",
+            "kind": "const",
+            "exported": true,
+            "line": 7
+          },
+          {
+            "name": "WalkedFile",
+            "kind": "interface",
+            "exported": true,
+            "line": 46
+          },
+          {
+            "name": "computeSha256",
+            "kind": "function",
+            "exported": true,
+            "signature": "(content: string): string",
+            "line": 54
+          },
+          {
+            "name": "loadGitignorePatterns",
+            "kind": "function",
+            "exported": false,
+            "signature": "(rootDir: string): Promise<string[]>",
+            "line": 58
+          },
+          {
+            "name": "isIgnoredByPattern",
+            "kind": "function",
+            "exported": false,
+            "signature": "(relativePosix: string, name: string, patterns: string[]): boolean",
+            "line": 72
+          },
+          {
+            "name": "walkRepository",
+            "kind": "function",
+            "exported": true,
+            "signature": "(rootDir: string): Promise<WalkedFile[]>",
+            "line": 82
+          },
+          {
+            "name": "walk",
+            "kind": "function",
+            "exported": false,
+            "signature": "(currentDir: string): Promise<void>",
+            "line": 87
+          },
+          {
+            "name": "loadCache",
+            "kind": "function",
+            "exported": true,
+            "signature": "(outDir: string): Promise<CacheManifest>",
+            "line": 132
+          },
+          {
+            "name": "saveCache",
+            "kind": "function",
+            "exported": true,
+            "signature": "(outDir: string, entries: Record<string, CacheEntry>): Promise<void>",
+            "line": 146
+          }
+        ],
+        "rawImports": [
+          {
+            "specifier": "node:fs/promises",
+            "importedNames": [
+              "fs"
+            ],
+            "isTypeOnly": false,
+            "isDynamic": false,
+            "line": 1
+          },
+          {
+            "specifier": "node:path",
+            "importedNames": [
+              "path"
+            ],
+            "isTypeOnly": false,
+            "isDynamic": false,
+            "line": 2
+          },
+          {
+            "specifier": "node:crypto",
+            "importedNames": [
+              "crypto"
+            ],
+            "isTypeOnly": false,
+            "isDynamic": false,
+            "line": 3
+          },
+          {
+            "specifier": "./types.js",
+            "importedNames": [
+              "CacheEntry",
+              "CacheManifest"
+            ],
+            "isTypeOnly": true,
+            "isDynamic": false,
+            "line": 4
+          }
+        ],
+        "reExports": [],
+        "apiEndpoints": [],
+        "fetchCalls": [],
+        "functionCalls": [
+          {
+            "caller": "computeSha256",
+            "callee": "digest",
+            "line": 55
+          },
+          {
+            "caller": "computeSha256",
+            "callee": "update",
+            "line": 55
+          },
+          {
+            "caller": "computeSha256",
+            "callee": "createHash",
+            "line": 55
+          },
+          {
+            "caller": "loadGitignorePatterns",
+            "callee": "readFile",
+            "line": 61
+          },
+          {
+            "caller": "walkRepository",
+            "callee": "loadGitignorePatterns",
+            "line": 84
+          },
+          {
+            "caller": "walk",
+            "callee": "readdir",
+            "line": 88
+          },
+          {
+            "caller": "walk",
+            "callee": "localeCompare",
+            "line": 89
+          },
+          {
+            "caller": "walk",
+            "callee": "relative",
+            "line": 93
+          },
+          {
+            "caller": "walk",
+            "callee": "isDirectory",
+            "line": 96
+          },
+          {
+            "caller": "walk",
+            "callee": "isIgnoredByPattern",
+            "line": 99
+          },
+          {
+            "caller": "walk",
+            "callee": "walk",
+            "line": 100
+          },
+          {
+            "caller": "walk",
+            "callee": "isFile",
+            "line": 104
+          },
+          {
+            "caller": "walk",
+            "callee": "extname",
+            "line": 109
+          },
+          {
+            "caller": "walk",
+            "callee": "stat",
+            "line": 112
+          },
+          {
+            "caller": "walk",
+            "callee": "readFile",
+            "line": 115
+          },
+          {
+            "caller": "walk",
+            "callee": "computeSha256",
+            "line": 116
+          },
+          {
+            "caller": "walkRepository",
+            "callee": "walk",
+            "line": 128
+          },
+          {
+            "caller": "loadCache",
+            "callee": "readFile",
+            "line": 135
+          },
+          {
+            "caller": "saveCache",
+            "callee": "writeFile",
+            "line": 152
+          }
+        ],
+        "security": {
+          "status": "validated",
+          "authSignals": [],
+          "validationSignals": [
+            "Zod Schema"
+          ],
+          "findings": []
+        }
+      },
+      "classification": {
+        "role": "core",
+        "summary": "Core module exporting CACHE_VERSION, CACHE_FILENAME, WalkedFile.",
+        "tags": [
+          "core"
+        ],
+        "classifiedBy": "heuristic"
+      },
+      "updatedAt": "2026-12-03T12:50:33.942Z"
+    },
+    "src/web/AgentsMdPreview.tsx": {
+      "sha256": "f8c788442cc9b06ae9f3a271df178898e98a373decb16b5741df7d69fc84f966",
+      "parsed": {
+        "relativePath": "src/web/AgentsMdPreview.tsx",
+        "absolutePath": "/home/fixn/.gemini/antigravity/scratch/qube-map/src/web/AgentsMdPreview.tsx",
+        "sha256": "f8c788442cc9b06ae9f3a271df178898e98a373decb16b5741df7d69fc84f966",
+        "sizeBytes": 5326,
+        "linesOfCode": 176,
+        "symbols": [
+          {
+            "name": "AgentsMdPreviewProps",
+            "kind": "interface",
+            "exported": false,
+            "line": 5
+          },
+          {
+            "name": "AgentsMdPreview",
+            "kind": "component",
+            "exported": true,
+            "signature": "({ content, repoName })",
+            "line": 10
+          }
+        ],
+        "rawImports": [
+          {
+            "specifier": "react",
+            "importedNames": [
+              "React",
+              "useState"
+            ],
+            "isTypeOnly": false,
+            "isDynamic": false,
+            "line": 1
+          },
+          {
+            "specifier": "lucide-react",
+            "importedNames": [
+              "Check",
+              "Copy",
+              "Download",
+              "FileText"
+            ],
+            "isTypeOnly": false,
+            "isDynamic": false,
+            "line": 2
+          },
+          {
+            "specifier": "../core/agentsMdWriter.js",
+            "importedNames": [
+              "estimateTokens",
+              "TOKEN_BUDGET"
+            ],
+            "isTypeOnly": false,
+            "isDynamic": false,
+            "line": 3
+          }
+        ],
+        "reExports": [],
+        "apiEndpoints": [],
+        "fetchCalls": [],
+        "functionCalls": [
+          {
+            "caller": "AgentsMdPreview",
+            "callee": "estimateTokens",
+            "line": 13
+          },
+          {
+            "caller": "handleCopy",
+            "callee": "writeText",
+            "line": 18
+          },
+          {
+            "caller": "handleCopy",
+            "callee": "setCopied",
+            "line": 19
+          },
+          {
+            "caller": "handleDownload",
+            "callee": "createObjectURL",
+            "line": 25
+          },
+          {
+            "caller": "handleDownload",
+            "callee": "click",
+            "line": 29
+          },
+          {
+            "caller": "handleDownload",
+            "callee": "revokeObjectURL",
+            "line": 30
+          },
+          {
+            "caller": "AgentsMdPreview",
+            "callee": "toLocaleString",
+            "line": 86
+          }
+        ],
+        "security": {
+          "status": "public",
+          "authSignals": [],
+          "validationSignals": [],
+          "findings": []
+        }
+      },
+      "classification": {
+        "role": "ui",
+        "summary": "UI module exporting AgentsMdPreview.",
+        "tags": [
+          "ui",
+          "component"
+        ],
+        "classifiedBy": "heuristic"
+      },
+      "updatedAt": "2026-12-03T12:50:33.943Z"
+    },
+    "src/web/App.tsx": {
+      "sha256": "29c01db4e9d51ff1f41fbc0996a4092c6b1567dfcae0b8231beedb8283c1ea7c",
+      "parsed": {
+        "relativePath": "src/web/App.tsx",
+        "absolutePath": "/home/fixn/.gemini/antigravity/scratch/qube-map/src/web/App.tsx",
+        "sha256": "29c01db4e9d51ff1f41fbc0996a4092c6b1567dfcae0b8231beedb8283c1ea7c",
+        "sizeBytes": 15147,
+        "linesOfCode": 484,
+        "symbols": [
+          {
+            "name": "ActiveTab",
+            "kind": "type",
+            "exported": false,
+            "line": 24
+          },
+          {
+            "name": "App",
+            "kind": "component",
+            "exported": true,
+            "signature": "()",
+            "line": 26
+          }
+        ],
+        "rawImports": [
+          {
+            "specifier": "react",
+            "importedNames": [
+              "React",
+              "useEffect",
+              "useState"
+            ],
+            "isTypeOnly": false,
+            "isDynamic": false,
+            "line": 1
+          },
+          {
+            "specifier": "lucide-react",
+            "importedNames": [
+              "Boxes",
+              "FileText",
+              "FolderGit2",
+              "FolderOpen",
+              "FolderTree",
+              "FunctionSquare",
+              "Loader2",
+              "Network",
+              "Play",
+              "RefreshCw",
+              "Shield",
+              "Sparkles"
+            ],
+            "isTypeOnly": false,
+            "isDynamic": false,
+            "line": 2
+          },
+          {
+            "specifier": "../core/types.js",
+            "importedNames": [
+              "RepoGraph"
+            ],
+            "isTypeOnly": true,
+            "isDynamic": false,
+            "line": 16
+          },
+          {
+            "specifier": "./ArchitectureViewer.js",
+            "importedNames": [
+              "ArchitectureViewer"
+            ],
+            "isTypeOnly": false,
+            "isDynamic": false,
+            "line": 17
+          },
+          {
+            "specifier": "./AgentsMdPreview.js",
+            "importedNames": [
+              "AgentsMdPreview"
+            ],
+            "isTypeOnly": false,
+            "isDynamic": false,
+            "line": 18
+          },
+          {
+            "specifier": "./FileBrowser.js",
+            "importedNames": [
+              "FileBrowser"
+            ],
+            "isTypeOnly": false,
+            "isDynamic": false,
+            "line": 19
+          },
+          {
+            "specifier": "./FolderPickerModal.js",
+            "importedNames": [
+              "FolderPickerModal"
+            ],
+            "isTypeOnly": false,
+            "isDynamic": false,
+            "line": 20
+          },
+          {
+            "specifier": "./FunctionApiVisualizer.js",
+            "importedNames": [
+              "FunctionApiVisualizer"
+            ],
+            "isTypeOnly": false,
+            "isDynamic": false,
+            "line": 21
+          },
+          {
+            "specifier": "./SecurityAuthView.js",
+            "importedNames": [
+              "SecurityAuthView"
+            ],
+            "isTypeOnly": false,
+            "isDynamic": false,
+            "line": 22
+          }
+        ],
+        "reExports": [],
+        "apiEndpoints": [],
+        "fetchCalls": [
+          {
+            "method": "GET",
+            "url": "/api/initial",
+            "callerFunction": "App",
+            "line": 38
+          },
+          {
+            "method": "POST",
+            "url": "/api/scan",
+            "callerFunction": "runScanForDir",
+            "line": 54
+          }
+        ],
+        "functionCalls": [
+          {
+            "caller": "App",
+            "callee": "setRepoPath",
+            "line": 41
+          },
+          {
+            "caller": "App",
+            "callee": "setGraph",
+            "line": 42
+          },
+          {
+            "caller": "App",
+            "callee": "setAgentsMd",
+            "line": 43
+          },
+          {
+            "caller": "runScanForDir",
+            "callee": "setLoading",
+            "line": 51
+          },
+          {
+            "caller": "runScanForDir",
+            "callee": "setError",
+            "line": 52
+          },
+          {
+            "caller": "runScanForDir",
+            "callee": "setGraph",
+            "line": 71
+          },
+          {
+            "caller": "runScanForDir",
+            "callee": "setAgentsMd",
+            "line": 72
+          },
+          {
+            "caller": "handleScan",
+            "callee": "preventDefault",
+            "line": 81
+          },
+          {
+            "caller": "handleScan",
+            "callee": "runScanForDir",
+            "line": 82
+          },
+          {
+            "caller": "App",
+            "callee": "setFolderPickerOpen",
+            "line": 170
+          },
+          {
+            "caller": "App",
+            "callee": "setUseLlm",
+            "line": 205
+          },
+          {
+            "caller": "App",
+            "callee": "setForceRescan",
+            "line": 227
+          },
+          {
+            "caller": "App",
+            "callee": "setActiveTab",
+            "line": 270
+          },
+          {
+            "caller": "App",
+            "callee": "toLocaleString",
+            "line": 402
+          },
+          {
+            "caller": "App",
+            "callee": "runScanForDir",
+            "line": 475
+          }
+        ],
+        "security": {
+          "status": "public",
+          "authSignals": [],
+          "validationSignals": [],
+          "findings": []
+        }
+      },
+      "classification": {
+        "role": "ui",
+        "summary": "UI module exporting App.",
+        "tags": [
+          "ui",
+          "component"
+        ],
+        "classifiedBy": "heuristic"
+      },
+      "updatedAt": "2026-12-03T12:50:33.947Z"
+    },
+    "src/web/ArchitectureViewer.tsx": {
+      "sha256": "3bc1566048d3ac631550a093910976205c85de85954b3123d248599d975d6b11",
+      "parsed": {
+        "relativePath": "src/web/ArchitectureViewer.tsx",
+        "absolutePath": "/home/fixn/.gemini/antigravity/scratch/qube-map/src/web/ArchitectureViewer.tsx",
+        "sha256": "3bc1566048d3ac631550a093910976205c85de85954b3123d248599d975d6b11",
+        "sizeBytes": 23619,
+        "linesOfCode": 685,
+        "symbols": [
+          {
+            "name": "ModuleNodeData",
+            "kind": "interface",
+            "exported": false,
+            "line": 47
+          },
+          {
+            "name": "ModuleFlowNode",
+            "kind": "component",
+            "exported": false,
+            "signature": "({ data }: NodeProps<Node<ModuleNodeData>)",
+            "line": 57
+          },
+          {
+            "name": "computeDagreLayout",
+            "kind": "function",
+            "exported": false,
+            "signature": "(fileNodes: FileNode[], graphEdges: RepoGraph['edges'], direction: 'LR' | 'TB', selectedId: string | null, ...): { nodes: Node<ModuleNodeData>[]; edges: ",
+            "line": 149
+          },
+          {
+            "name": "ArchitectureViewerProps",
+            "kind": "interface",
+            "exported": false,
+            "line": 230
+          },
+          {
+            "name": "ArchitectureViewer",
+            "kind": "component",
+            "exported": true,
+            "signature": "({ graph })",
+            "line": 234
+          }
+        ],
+        "rawImports": [
+          {
+            "specifier": "react",
+            "importedNames": [
+              "React",
+              "useMemo",
+              "useState",
+              "useEffect"
+            ],
+            "isTypeOnly": false,
+            "isDynamic": false,
+            "line": 1
+          },
+          {
+            "specifier": "@xyflow/react",
+            "importedNames": [
+              "ReactFlow",
+              "Background",
+              "Controls",
+              "MiniMap",
+              "Handle",
+              "Position",
+              "MarkerType",
+              "useNodesState",
+              "useEdgesState",
+              "Node",
+              "Edge",
+              "NodeProps"
+            ],
+            "isTypeOnly": true,
+            "isDynamic": false,
+            "line": 2
+          },
+          {
+            "specifier": "@dagrejs/dagre",
+            "importedNames": [
+              "dagre"
+            ],
+            "isTypeOnly": false,
+            "isDynamic": false,
+            "line": 16
+          },
+          {
+            "specifier": "lucide-react",
+            "importedNames": [
+              "Search",
+              "ArrowRight",
+              "ArrowDown",
+              "X",
+              "Box",
+              "GitBranch",
+              "ArrowUpRight",
+              "ArrowDownLeft",
+              "Sparkles",
+              "Cpu"
+            ],
+            "isTypeOnly": false,
+            "isDynamic": false,
+            "line": 17
+          },
+          {
+            "specifier": "../core/types.js",
+            "importedNames": [
+              "ArchitecturalRole",
+              "FileNode",
+              "RepoGraph"
+            ],
+            "isTypeOnly": true,
+            "isDynamic": false,
+            "line": 29
+          }
+        ],
+        "reExports": [],
+        "apiEndpoints": [],
+        "fetchCalls": [],
+        "functionCalls": [
+          {
+            "caller": "ModuleFlowNode",
+            "callee": "lastIndexOf",
+            "line": 62
+          },
+          {
+            "caller": "computeDagreLayout",
+            "callee": "setDefaultEdgeLabel",
+            "line": 157
+          },
+          {
+            "caller": "computeDagreLayout",
+            "callee": "setGraph",
+            "line": 158
+          },
+          {
+            "caller": "computeDagreLayout",
+            "callee": "setNode",
+            "line": 169
+          },
+          {
+            "caller": "computeDagreLayout",
+            "callee": "setEdge",
+            "line": 174
+          },
+          {
+            "caller": "computeDagreLayout",
+            "callee": "layout",
+            "line": 178
+          },
+          {
+            "caller": "computeDagreLayout",
+            "callee": "node",
+            "line": 181
+          },
+          {
+            "caller": "computeDagreLayout",
+            "callee": "Boolean",
+            "line": 184
+          },
+          {
+            "caller": "ArchitectureViewer",
+            "callee": "computeDagreLayout",
+            "line": 274
+          },
+          {
+            "caller": "ArchitectureViewer",
+            "callee": "useNodesState",
+            "line": 278
+          },
+          {
+            "caller": "ArchitectureViewer",
+            "callee": "useEdgesState",
+            "line": 279
+          },
+          {
+            "caller": "ArchitectureViewer",
+            "callee": "setNodes",
+            "line": 282
+          },
+          {
+            "caller": "ArchitectureViewer",
+            "callee": "setEdges",
+            "line": 283
+          },
+          {
+            "caller": "ArchitectureViewer",
+            "callee": "setSearch",
+            "line": 313
+          },
+          {
+            "caller": "ArchitectureViewer",
+            "callee": "setRoleFilter",
+            "line": 330
+          },
+          {
+            "caller": "ArchitectureViewer",
+            "callee": "setDirection",
+            "line": 351
+          },
+          {
+            "caller": "ArchitectureViewer",
+            "callee": "setSelectedId",
+            "line": 377
+          }
+        ],
+        "security": {
+          "status": "public",
+          "authSignals": [],
+          "validationSignals": [],
+          "findings": []
+        }
+      },
+      "classification": {
+        "role": "ui",
+        "summary": "UI module exporting ArchitectureViewer.",
+        "tags": [
+          "ui",
+          "component"
+        ],
+        "classifiedBy": "heuristic"
+      },
+      "updatedAt": "2026-12-03T12:50:33.953Z"
+    },
+    "src/web/FileBrowser.tsx": {
+      "sha256": "59def2751bbf88c1f580736489ec74ce7d67263863f860a4f341b8348f387a4e",
+      "parsed": {
+        "relativePath": "src/web/FileBrowser.tsx",
+        "absolutePath": "/home/fixn/.gemini/antigravity/scratch/qube-map/src/web/FileBrowser.tsx",
+        "sha256": "59def2751bbf88c1f580736489ec74ce7d67263863f860a4f341b8348f387a4e",
+        "sizeBytes": 16542,
+        "linesOfCode": 529,
+        "symbols": [
+          {
+            "name": "TreeDir",
+            "kind": "interface",
+            "exported": false,
+            "line": 31
+          },
+          {
+            "name": "TreeFile",
+            "kind": "interface",
+            "exported": false,
+            "line": 38
+          },
+          {
+            "name": "TreeNode",
+            "kind": "type",
+            "exported": false,
+            "line": 45
+          },
+          {
+            "name": "buildFileTree",
+            "kind": "function",
+            "exported": false,
+            "signature": "(nodes: FileNode[]): TreeDir",
+            "line": 47
+          },
+          {
+            "name": "FileBrowserProps",
+            "kind": "interface",
+            "exported": false,
+            "line": 94
+          },
+          {
+            "name": "FileBrowser",
+            "kind": "component",
+            "exported": true,
+            "signature": "({ graph })",
+            "line": 98
+          }
+        ],
+        "rawImports": [
+          {
+            "specifier": "react",
+            "importedNames": [
+              "React",
+              "useEffect",
+              "useMemo",
+              "useRef",
+              "useState"
+            ],
+            "isTypeOnly": false,
+            "isDynamic": false,
+            "line": 1
+          },
+          {
+            "specifier": "lucide-react",
+            "importedNames": [
+              "Check",
+              "ChevronDown",
+              "ChevronRight",
+              "Copy",
+              "FileCode2",
+              "Folder",
+              "FolderOpen",
+              "Loader2",
+              "Search"
+            ],
+            "isTypeOnly": false,
+            "isDynamic": false,
+            "line": 2
+          },
+          {
+            "specifier": "../core/types.js",
+            "importedNames": [
+              "ArchitecturalRole",
+              "FileNode",
+              "RepoGraph"
+            ],
+            "isTypeOnly": true,
+            "isDynamic": false,
+            "line": 13
+          }
+        ],
+        "reExports": [],
+        "apiEndpoints": [],
+        "fetchCalls": [
+          {
+            "method": "GET",
+            "url": "/api/file",
+            "callerFunction": "FileBrowser",
+            "line": 148
+          }
+        ],
+        "functionCalls": [
+          {
+            "caller": "buildFileTree",
+            "callee": "localeCompare",
+            "line": 50
+          },
+          {
+            "caller": "sortTree",
+            "callee": "localeCompare",
+            "line": 84
+          },
+          {
+            "caller": "sortTree",
+            "callee": "sortTree",
+            "line": 87
+          },
+          {
+            "caller": "buildFileTree",
+            "callee": "sortTree",
+            "line": 90
+          },
+          {
+            "caller": "FileBrowser",
+            "callee": "buildFileTree",
+            "line": 123
+          },
+          {
+            "caller": "FileBrowser",
+            "callee": "setSelectedPath",
+            "line": 132
+          },
+          {
+            "caller": "FileBrowser",
+            "callee": "setLoadingFile",
+            "line": 139
+          },
+          {
+            "caller": "FileBrowser",
+            "callee": "setFileError",
+            "line": 140
+          },
+          {
+            "caller": "FileBrowser",
+            "callee": "setHighlightedLine",
+            "line": 141
+          },
+          {
+            "caller": "FileBrowser",
+            "callee": "setFileContent",
+            "line": 155
+          },
+          {
+            "caller": "toggleDir",
+            "callee": "setCollapsedDirs",
+            "line": 174
+          },
+          {
+            "caller": "jumpToLine",
+            "callee": "setHighlightedLine",
+            "line": 183
+          },
+          {
+            "caller": "jumpToLine",
+            "callee": "querySelector",
+            "line": 184
+          },
+          {
+            "caller": "jumpToLine",
+            "callee": "scrollIntoView",
+            "line": 186
+          },
+          {
+            "caller": "handleCopySource",
+            "callee": "writeText",
+            "line": 192
+          },
+          {
+            "caller": "handleCopySource",
+            "callee": "setCopied",
+            "line": 193
+          },
+          {
+            "caller": "renderTreeNodes",
+            "callee": "toggleDir",
+            "line": 205
+          },
+          {
+            "caller": "renderTreeNodes",
+            "callee": "renderTreeNodes",
+            "line": 230
+          },
+          {
+            "caller": "renderTreeNodes",
+            "callee": "setSelectedPath",
+            "line": 242
+          },
+          {
+            "caller": "FileBrowser",
+            "callee": "setFilter",
+            "line": 317
+          },
+          {
+            "caller": "FileBrowser",
+            "callee": "renderTreeNodes",
+            "line": 340
+          },
+          {
+            "caller": "FileBrowser",
+            "callee": "jumpToLine",
+            "line": 430
+          }
+        ],
+        "security": {
+          "status": "public",
+          "authSignals": [],
+          "validationSignals": [],
+          "findings": []
+        }
+      },
+      "classification": {
+        "role": "ui",
+        "summary": "UI module exporting FileBrowser.",
+        "tags": [
+          "ui",
+          "component"
+        ],
+        "classifiedBy": "heuristic"
+      },
+      "updatedAt": "2026-12-03T12:50:33.959Z"
+    },
+    "src/web/FolderPickerModal.tsx": {
+      "sha256": "e75629f5138e296933bb2e306fe9302f1e832d5871b6ef89d95eea74ffcae3ce",
+      "parsed": {
+        "relativePath": "src/web/FolderPickerModal.tsx",
+        "absolutePath": "/home/fixn/.gemini/antigravity/scratch/qube-map/src/web/FolderPickerModal.tsx",
+        "sha256": "e75629f5138e296933bb2e306fe9302f1e832d5871b6ef89d95eea74ffcae3ce",
+        "sizeBytes": 9518,
+        "linesOfCode": 329,
+        "symbols": [
+          {
+            "name": "BrowseDir",
+            "kind": "interface",
+            "exported": false,
+            "line": 12
+          },
+          {
+            "name": "BrowseResponse",
+            "kind": "interface",
+            "exported": false,
+            "line": 18
+          },
+          {
+            "name": "FolderPickerModalProps",
+            "kind": "interface",
+            "exported": false,
+            "line": 27
+          },
+          {
+            "name": "FolderPickerModal",
+            "kind": "component",
+            "exported": true,
+            "signature": "({ initialDir, onSelect, onClose, })",
+            "line": 33
+          }
+        ],
+        "rawImports": [
+          {
+            "specifier": "react",
+            "importedNames": [
+              "React",
+              "useEffect",
+              "useState"
+            ],
+            "isTypeOnly": false,
+            "isDynamic": false,
+            "line": 1
+          },
+          {
+            "specifier": "lucide-react",
+            "importedNames": [
+              "ArrowUp",
+              "Boxes",
+              "Folder",
+              "FolderOpen",
+              "Home",
+              "Loader2",
+              "X"
+            ],
+            "isTypeOnly": false,
+            "isDynamic": false,
+            "line": 2
+          }
+        ],
+        "reExports": [],
+        "apiEndpoints": [],
+        "fetchCalls": [
+          {
+            "method": "GET",
+            "url": "/api/browse",
+            "callerFunction": "loadDir",
+            "line": 49
+          }
+        ],
+        "functionCalls": [
+          {
+            "caller": "loadDir",
+            "callee": "setLoading",
+            "line": 44
+          },
+          {
+            "caller": "loadDir",
+            "callee": "setError",
+            "line": 45
+          },
+          {
+            "caller": "loadDir",
+            "callee": "setData",
+            "line": 54
+          },
+          {
+            "caller": "loadDir",
+            "callee": "setCurrentDir",
+            "line": 55
+          },
+          {
+            "caller": "FolderPickerModal",
+            "callee": "loadDir",
+            "line": 64
+          },
+          {
+            "caller": "FolderPickerModal",
+            "callee": "stopPropagation",
+            "line": 95
+          },
+          {
+            "caller": "FolderPickerModal",
+            "callee": "onSelect",
+            "line": 310
+          }
+        ],
+        "security": {
+          "status": "public",
+          "authSignals": [],
+          "validationSignals": [],
+          "findings": []
+        }
+      },
+      "classification": {
+        "role": "ui",
+        "summary": "UI module exporting FolderPickerModal.",
+        "tags": [
+          "ui",
+          "component"
+        ],
+        "classifiedBy": "heuristic"
+      },
+      "updatedAt": "2026-12-03T12:50:33.962Z"
+    },
+    "src/web/FunctionApiVisualizer.tsx": {
+      "sha256": "97841fff290ba19814b00ec8dbd78a7b7960bbcd200bb60b6a23c5e93121ee71",
+      "parsed": {
+        "relativePath": "src/web/FunctionApiVisualizer.tsx",
+        "absolutePath": "/home/fixn/.gemini/antigravity/scratch/qube-map/src/web/FunctionApiVisualizer.tsx",
+        "sha256": "97841fff290ba19814b00ec8dbd78a7b7960bbcd200bb60b6a23c5e93121ee71",
+        "sizeBytes": 14636,
+        "linesOfCode": 448,
+        "symbols": [
+          {
+            "name": "FnNodeKind",
+            "kind": "type",
+            "exported": false,
+            "line": 20
+          },
+          {
+            "name": "FnNodeBase",
+            "kind": "interface",
+            "exported": false,
+            "line": 22
+          },
+          {
+            "name": "FnNodeData",
+            "kind": "type",
+            "exported": false,
+            "line": 33
+          },
+          {
+            "name": "FunctionMapNode",
+            "kind": "component",
+            "exported": false,
+            "signature": "({ data }: NodeProps<Node<FnNodeData>>)",
+            "line": 45
+          },
+          {
+            "name": "FunctionApiVisualizerProps",
+            "kind": "interface",
+            "exported": false,
+            "line": 131
+          },
+          {
+            "name": "FunctionApiVisualizer",
+            "kind": "component",
+            "exported": true,
+            "signature": "({ graph })",
+            "line": 135
+          }
+        ],
+        "rawImports": [
+          {
+            "specifier": "react",
+            "importedNames": [
+              "React",
+              "useEffect",
+              "useMemo",
+              "useState"
+            ],
+            "isTypeOnly": false,
+            "isDynamic": false,
+            "line": 1
+          },
+          {
+            "specifier": "@xyflow/react",
+            "importedNames": [
+              "ReactFlow",
+              "Background",
+              "Controls",
+              "MiniMap",
+              "Handle",
+              "Position",
+              "MarkerType",
+              "useNodesState",
+              "useEdgesState",
+              "Node",
+              "Edge",
+              "NodeProps"
+            ],
+            "isTypeOnly": true,
+            "isDynamic": false,
+            "line": 2
+          },
+          {
+            "specifier": "@dagrejs/dagre",
+            "importedNames": [
+              "dagre"
+            ],
+            "isTypeOnly": false,
+            "isDynamic": false,
+            "line": 16
+          },
+          {
+            "specifier": "lucide-react",
+            "importedNames": [
+              "Search",
+              "Shield",
+              "ShieldAlert",
+              "ShieldCheck",
+              "Globe",
+              "FunctionSquare"
+            ],
+            "isTypeOnly": false,
+            "isDynamic": false,
+            "line": 17
+          },
+          {
+            "specifier": "../core/types.js",
+            "importedNames": [
+              "RepoGraph",
+              "SecurityProfile"
+            ],
+            "isTypeOnly": true,
+            "isDynamic": false,
+            "line": 18
+          }
+        ],
+        "reExports": [],
+        "apiEndpoints": [],
+        "fetchCalls": [],
+        "functionCalls": [
+          {
+            "caller": "FunctionApiVisualizer",
+            "callee": "setDefaultEdgeLabel",
+            "line": 245
+          },
+          {
+            "caller": "FunctionApiVisualizer",
+            "callee": "setGraph",
+            "line": 246
+          },
+          {
+            "caller": "FunctionApiVisualizer",
+            "callee": "setNode",
+            "line": 249
+          },
+          {
+            "caller": "FunctionApiVisualizer",
+            "callee": "setEdge",
+            "line": 253
+          },
+          {
+            "caller": "FunctionApiVisualizer",
+            "callee": "layout",
+            "line": 255
+          },
+          {
+            "caller": "FunctionApiVisualizer",
+            "callee": "node",
+            "line": 258
+          },
+          {
+            "caller": "FunctionApiVisualizer",
+            "callee": "Boolean",
+            "line": 273
+          },
+          {
+            "caller": "FunctionApiVisualizer",
+            "callee": "useNodesState",
+            "line": 291
+          },
+          {
+            "caller": "FunctionApiVisualizer",
+            "callee": "useEdgesState",
+            "line": 292
+          },
+          {
+            "caller": "FunctionApiVisualizer",
+            "callee": "setNodes",
+            "line": 295
+          },
+          {
+            "caller": "FunctionApiVisualizer",
+            "callee": "setEdges",
+            "line": 296
+          },
+          {
+            "caller": "FunctionApiVisualizer",
+            "callee": "setSearch",
+            "line": 326
+          },
+          {
+            "caller": "FunctionApiVisualizer",
+            "callee": "setKindFilter",
+            "line": 339
+          },
+          {
+            "caller": "FunctionApiVisualizer",
+            "callee": "setSelectedId",
+            "line": 361
+          }
+        ],
+        "security": {
+          "status": "public",
+          "authSignals": [],
+          "validationSignals": [],
+          "findings": []
+        }
+      },
+      "classification": {
+        "role": "ui",
+        "summary": "UI module exporting FunctionApiVisualizer.",
+        "tags": [
+          "ui",
+          "component"
+        ],
+        "classifiedBy": "heuristic"
+      },
+      "updatedAt": "2026-12-03T12:50:33.967Z"
+    },
+    "src/web/main.tsx": {
+      "sha256": "a0763a469eaaa723dc2bc510a17c3f97e4d2eae4acf78f1baefe2fbacd212cec",
+      "parsed": {
+        "relativePath": "src/web/main.tsx",
+        "absolutePath": "/home/fixn/.gemini/antigravity/scratch/qube-map/src/web/main.tsx",
+        "sha256": "a0763a469eaaa723dc2bc510a17c3f97e4d2eae4acf78f1baefe2fbacd212cec",
+        "sizeBytes": 273,
+        "linesOfCode": 12,
+        "symbols": [],
+        "rawImports": [
+          {
+            "specifier": "react",
+            "importedNames": [
+              "StrictMode"
+            ],
+            "isTypeOnly": false,
+            "isDynamic": false,
+            "line": 1
+          },
+          {
+            "specifier": "react-dom/client",
+            "importedNames": [
+              "createRoot"
+            ],
+            "isTypeOnly": false,
+            "isDynamic": false,
+            "line": 2
+          },
+          {
+            "specifier": "@xyflow/react/dist/style.css",
+            "importedNames": [],
+            "isTypeOnly": false,
+            "isDynamic": false,
+            "line": 3
+          },
+          {
+            "specifier": "./index.css",
+            "importedNames": [],
+            "isTypeOnly": false,
+            "isDynamic": false,
+            "line": 4
+          },
+          {
+            "specifier": "./App.js",
+            "importedNames": [
+              "App"
+            ],
+            "isTypeOnly": false,
+            "isDynamic": false,
+            "line": 5
+          }
+        ],
+        "reExports": [],
+        "apiEndpoints": [],
+        "fetchCalls": [],
+        "functionCalls": [],
+        "security": {
+          "status": "public",
+          "authSignals": [],
+          "validationSignals": [],
+          "findings": []
+        }
+      },
+      "classification": {
+        "role": "entrypoint",
+        "summary": "Application entrypoint (main.tsx) initializing execution.",
+        "tags": [
+          "entrypoint"
+        ],
+        "classifiedBy": "heuristic"
+      },
+      "updatedAt": "2026-12-03T12:50:33.967Z"
+    },
+    "src/web/SecurityAuthView.tsx": {
+      "sha256": "fd7b6955c3a7797b1a10528044a3e6f7e84c6e972f042bf5850b3ca9128d629c",
+      "parsed": {
+        "relativePath": "src/web/SecurityAuthView.tsx",
+        "absolutePath": "/home/fixn/.gemini/antigravity/scratch/qube-map/src/web/SecurityAuthView.tsx",
+        "sha256": "fd7b6955c3a7797b1a10528044a3e6f7e84c6e972f042bf5850b3ca9128d629c",
+        "sizeBytes": 10189,
+        "linesOfCode": 239,
+        "symbols": [
+          {
+            "name": "SecurityAuthViewProps",
+            "kind": "interface",
+            "exported": false,
+            "line": 5
+          },
+          {
+            "name": "SecurityAuthView",
+            "kind": "component",
+            "exported": true,
+            "signature": "({ graph })",
+            "line": 16
+          }
+        ],
+        "rawImports": [
+          {
+            "specifier": "react",
+            "importedNames": [
+              "React"
+            ],
+            "isTypeOnly": false,
+            "isDynamic": false,
+            "line": 1
+          },
+          {
+            "specifier": "lucide-react",
+            "importedNames": [
+              "ArrowRight",
+              "Globe",
+              "Lock",
+              "ShieldAlert",
+              "ShieldCheck",
+              "Shield"
+            ],
+            "isTypeOnly": false,
+            "isDynamic": false,
+            "line": 2
+          },
+          {
+            "specifier": "../core/types.js",
+            "importedNames": [
+              "RepoGraph",
+              "SecurityProfile"
+            ],
+            "isTypeOnly": true,
+            "isDynamic": false,
+            "line": 3
+          }
+        ],
+        "reExports": [],
+        "apiEndpoints": [],
+        "fetchCalls": [],
+        "functionCalls": [
+          {
+            "caller": "SecurityAuthView",
+            "callee": "flatMap",
+            "line": 17
+          }
+        ],
+        "security": {
+          "status": "public",
+          "authSignals": [],
+          "validationSignals": [],
+          "findings": []
+        }
+      },
+      "classification": {
+        "role": "ui",
+        "summary": "UI module exporting SecurityAuthView.",
+        "tags": [
+          "ui",
+          "component"
+        ],
+        "classifiedBy": "heuristic"
+      },
+      "updatedAt": "2026-12-03T12:50:33.972Z"
+    },
+    "vite.config.ts": {
+      "sha256": "e1ba41def1075c919d7f83c9c1285dce4b40314b028c391971ea7e8cb9566c19",
+      "parsed": {
+        "relativePath": "vite.config.ts",
+        "absolutePath": "/home/fixn/.gemini/antigravity/scratch/qube-map/vite.config.ts",
+        "sha256": "e1ba41def1075c919d7f83c9c1285dce4b40314b028c391971ea7e8cb9566c19",
+        "sizeBytes": 7559,
+        "linesOfCode": 225,
+        "symbols": [
+          {
+            "name": "readJsonBody",
+            "kind": "function",
+            "exported": false,
+            "signature": "(req: IncomingMessage): Promise<Record<string, unknown>>",
+            "line": 9
+          },
+          {
+            "name": "qubeMapApiPlugin",
+            "kind": "function",
+            "exported": false,
+            "signature": "(): Plugin",
+            "line": 26
+          }
+        ],
+        "rawImports": [
+          {
+            "specifier": "vite",
+            "importedNames": [
+              "defineConfig",
+              "Plugin"
+            ],
+            "isTypeOnly": true,
+            "isDynamic": false,
+            "line": 1
+          },
+          {
+            "specifier": "@vitejs/plugin-react",
+            "importedNames": [
+              "react"
+            ],
+            "isTypeOnly": false,
+            "isDynamic": false,
+            "line": 2
+          },
+          {
+            "specifier": "node:fs/promises",
+            "importedNames": [
+              "fs"
+            ],
+            "isTypeOnly": false,
+            "isDynamic": false,
+            "line": 3
+          },
+          {
+            "specifier": "node:os",
+            "importedNames": [
+              "os"
+            ],
+            "isTypeOnly": false,
+            "isDynamic": false,
+            "line": 4
+          },
+          {
+            "specifier": "node:path",
+            "importedNames": [
+              "path"
+            ],
+            "isTypeOnly": false,
+            "isDynamic": false,
+            "line": 5
+          },
+          {
+            "specifier": "node:http",
+            "importedNames": [
+              "IncomingMessage"
+            ],
+            "isTypeOnly": true,
+            "isDynamic": false,
+            "line": 6
+          },
+          {
+            "specifier": "./src/core/scanner.js",
+            "importedNames": [
+              "runScan"
+            ],
+            "isTypeOnly": false,
+            "isDynamic": false,
+            "line": 7
+          }
+        ],
+        "reExports": [],
+        "apiEndpoints": [
+          {
+            "method": "GET",
+            "path": "/api/initial",
+            "handlerName": "GET /api/initial",
+            "line": 30,
+            "hasAuthGuard": false,
+            "hasValidation": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/browse",
+            "handlerName": "GET /api/browse",
+            "line": 51,
+            "hasAuthGuard": false,
+            "hasValidation": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/file",
+            "handlerName": "GET /api/file",
+            "line": 102,
+            "hasAuthGuard": false,
+            "hasValidation": true
+          },
+          {
+            "method": "POST",
+            "path": "/api/scan",
+            "handlerName": "POST /api/scan",
+            "line": 167,
+            "hasAuthGuard": false,
+            "hasValidation": true
+          }
+        ],
+        "fetchCalls": [],
+        "functionCalls": [
+          {
+            "caller": "readJsonBody",
+            "callee": "on",
+            "line": 12
+          },
+          {
+            "caller": "qubeMapApiPlugin",
+            "callee": "use",
+            "line": 30
+          },
+          {
+            "caller": "qubeMapApiPlugin",
+            "callee": "cwd",
+            "line": 31
+          },
+          {
+            "caller": "qubeMapApiPlugin",
+            "callee": "readFile",
+            "line": 34
+          },
+          {
+            "caller": "qubeMapApiPlugin",
+            "callee": "setHeader",
+            "line": 37
+          },
+          {
+            "caller": "qubeMapApiPlugin",
+            "callee": "end",
+            "line": 38
+          },
+          {
+            "caller": "qubeMapApiPlugin",
+            "callee": "readdir",
+            "line": 61
+          },
+          {
+            "caller": "qubeMapApiPlugin",
+            "callee": "isDirectory",
+            "line": 65
+          },
+          {
+            "caller": "qubeMapApiPlugin",
+            "callee": "access",
+            "line": 70
+          },
+          {
+            "caller": "qubeMapApiPlugin",
+            "callee": "Number",
+            "line": 78
+          },
+          {
+            "caller": "qubeMapApiPlugin",
+            "callee": "localeCompare",
+            "line": 78
+          },
+          {
+            "caller": "qubeMapApiPlugin",
+            "callee": "dirname",
+            "line": 79
+          },
+          {
+            "caller": "qubeMapApiPlugin",
+            "callee": "homedir",
+            "line": 86
+          },
+          {
+            "caller": "qubeMapApiPlugin",
+            "callee": "stat",
+            "line": 132
+          },
+          {
+            "caller": "qubeMapApiPlugin",
+            "callee": "isFile",
+            "line": 133
+          },
+          {
+            "caller": "qubeMapApiPlugin",
+            "callee": "readJsonBody",
+            "line": 174
+          },
+          {
+            "caller": "qubeMapApiPlugin",
+            "callee": "runScan",
+            "line": 190
+          }
+        ],
+        "security": {
+          "status": "warning",
+          "authSignals": [],
+          "validationSignals": [
+            "Zod Schema",
+            "Path Traversal Guard"
+          ],
+          "findings": [
+            {
+              "severity": "info",
+              "code": "unauthenticated-endpoint",
+              "message": "GET /api/initial has no detected authentication guard.",
+              "line": 30
+            },
+            {
+              "severity": "info",
+              "code": "unauthenticated-endpoint",
+              "message": "GET /api/browse has no detected authentication guard.",
+              "line": 51
+            },
+            {
+              "severity": "info",
+              "code": "unauthenticated-endpoint",
+              "message": "GET /api/file has no detected authentication guard.",
+              "line": 102
+            },
+            {
+              "severity": "high",
+              "code": "unauthenticated-endpoint",
+              "message": "POST /api/scan has no detected authentication guard.",
+              "line": 167
+            }
+          ]
+        }
+      },
+      "classification": {
+        "role": "config",
+        "summary": "Project configuration and tooling setup (vite.config.ts).",
+        "tags": [
+          "config"
+        ],
+        "classifiedBy": "heuristic"
+      },
+      "updatedAt": "2026-12-03T12:50:33.977Z"
+    }
+  }
+}
