@@ -1,20 +1,28 @@
 import path from 'node:path';
+import type { AliasLookup } from './pathAliases.js';
 import type { ApiConnection, FileClassification, FileNode, GraphEdge, ParsedFile } from './types.js';
 
 const RESOLVE_EXTENSIONS = ['.ts', '.tsx', '.js', '.jsx', '.mts', '.cts', '.mjs', '.cjs'];
 
-export function resolveRelativeImport(
+export function resolveImport(
   fromRelativePath: string,
   specifier: string,
   knownFiles: Set<string>,
+  lookupAlias: AliasLookup = () => [],
 ): string | null {
-  if (!specifier.startsWith('.')) {
-    return null;
+  if (specifier.startsWith('.')) {
+    const fromDir = path.posix.dirname(fromRelativePath);
+    return findKnownFile(path.posix.normalize(path.posix.join(fromDir, specifier)), knownFiles);
   }
 
-  const fromDir = path.posix.dirname(fromRelativePath);
-  const joined = path.posix.normalize(path.posix.join(fromDir, specifier));
+  for (const candidate of lookupAlias(fromRelativePath, specifier)) {
+    const found = findKnownFile(candidate, knownFiles);
+    if (found) return found;
+  }
+  return null;
+}
 
+function findKnownFile(joined: string, knownFiles: Set<string>): string | null {
   // Direct match
   if (knownFiles.has(joined)) return joined;
 
@@ -52,6 +60,7 @@ export interface GraphBuildResult {
 export function buildDependencyGraph(
   parsedFiles: ParsedFile[],
   classifications: Map<string, FileClassification>,
+  lookupAlias?: AliasLookup,
 ): GraphBuildResult {
   const knownFiles = new Set(parsedFiles.map((f) => f.relativePath));
   const edgeMap = new Map<string, GraphEdge>();
@@ -65,7 +74,7 @@ export function buildDependencyGraph(
 
   for (const file of parsedFiles) {
     for (const imp of file.rawImports) {
-      const target = resolveRelativeImport(file.relativePath, imp.specifier, knownFiles);
+      const target = resolveImport(file.relativePath, imp.specifier, knownFiles, lookupAlias);
       if (!target || target === file.relativePath) continue;
 
       const edgeId = `${file.relativePath}->${target}`;
