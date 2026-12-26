@@ -10,7 +10,8 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "scan": "tsx bin/qube-map.ts"
+    "scan": "tsx bin/qube-map.ts",
+    "test": "node --import tsx --test tests/*.test.ts"
   },
   "dependencies": {
     "@dagrejs/dagre": "^1.1.4",

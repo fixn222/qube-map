@@ -10,6 +10,7 @@ import {
   isOllamaReachable,
 } from './ollamaClient.js';
 import { buildDependencyGraph } from './graphBuilder.js';
+import { createAliasLookup } from './pathAliases.js';
 import { writeOutputs } from './agentsMdWriter.js';
 
 export interface ScanResult {
@@ -99,7 +100,11 @@ export async function runScan(options: ScanOptions): Promise<ScanResult> {
     };
   }
 
-  const { nodes, edges, apiConnections } = buildDependencyGraph(parsedFiles, classifications);
+  const { nodes, edges, apiConnections } = buildDependencyGraph(
+    parsedFiles,
+    classifications,
+    createAliasLookup(rootDir),
+  );
 
   const totalSymbols = nodes.reduce((sum, n) => sum + n.symbols.length, 0);
   const totalLines = nodes.reduce((sum, n) => sum + n.linesOfCode, 0);
